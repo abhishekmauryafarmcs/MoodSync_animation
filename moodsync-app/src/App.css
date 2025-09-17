@@ -1,0 +1,454 @@
+/* Import Google Sans Font */
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+/* Forest Theme Minimalistic CSS */
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #2d3436;
+  overflow: hidden;
+}
+
+/* Mobile Welcome Container */
+.mobile-welcome-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Forest Background */
+.forest-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('../image/bg image.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  z-index: 1;
+}
+
+.forest-background::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  animation: forestBreeze 20s ease-in-out infinite;
+}
+
+@keyframes forestBreeze {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.1; }
+}
+
+/* Forest Overlay for depth */
+.forest-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.2) 100%),
+    radial-gradient(circle at center, transparent 70%, rgba(0, 0, 0, 0.05) 100%);
+  z-index: 2;
+}
+
+/* Falling Leaves Animation */
+.falling-leaves {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.falling-leaves::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent 70%, rgba(144, 238, 144, 0.05) 100%);
+  animation: gentleWind 15s ease-in-out infinite;
+}
+
+@keyframes gentleWind {
+  0%, 100% { transform: translateX(0px); opacity: 0.3; }
+  50% { transform: translateX(10px); opacity: 0.1; }
+}
+
+.leaf {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.6;
+  animation: fallAndSway 8s linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: all 0.3s ease;
+}
+
+.leaf:hover {
+  transform: scale(1.2);
+  opacity: 0.9;
+}
+
+/* Different leaf positions and timing */
+.leaf-1 { 
+  left: 10%; 
+  animation-delay: 0s; 
+  animation-duration: 8s;
+}
+.leaf-2 { 
+  left: 20%; 
+  animation-delay: 1s; 
+  animation-duration: 9s;
+}
+.leaf-3 { 
+  left: 30%; 
+  animation-delay: 2s; 
+  animation-duration: 7s;
+}
+.leaf-4 { 
+  left: 40%; 
+  animation-delay: 3s; 
+  animation-duration: 10s;
+}
+.leaf-5 { 
+  left: 50%; 
+  animation-delay: 4s; 
+  animation-duration: 8.5s;
+}
+.leaf-6 { 
+  left: 60%; 
+  animation-delay: 5s; 
+  animation-duration: 9.5s;
+}
+.leaf-7 { 
+  left: 70%; 
+  animation-delay: 6s; 
+  animation-duration: 7.5s;
+}
+.leaf-8 { 
+  left: 80%; 
+  animation-delay: 7s; 
+  animation-duration: 8.8s;
+}
+.leaf-9 { 
+  left: 90%; 
+  animation-delay: 1.5s; 
+  animation-duration: 9.2s;
+}
+.leaf-10 { 
+  left: 15%; 
+  animation-delay: 3.5s; 
+  animation-duration: 8.3s;
+}
+
+@keyframes fallAndSway {
+  0% {
+    transform: translateY(-100px) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  20% {
+    transform: translateY(20vh) translateX(10px) rotate(45deg);
+  }
+  40% {
+    transform: translateY(40vh) translateX(-5px) rotate(90deg);
+  }
+  60% {
+    transform: translateY(60vh) translateX(15px) rotate(180deg);
+  }
+  80% {
+    transform: translateY(80vh) translateX(-10px) rotate(270deg);
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(110vh) translateX(5px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Alternative falling patterns for variety */
+.leaf-2, .leaf-4, .leaf-6, .leaf-8, .leaf-10 {
+  animation-name: fallAndSwirl;
+}
+
+@keyframes fallAndSwirl {
+  0% {
+    transform: translateY(-100px) translateX(0px) rotate(0deg) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  25% {
+    transform: translateY(25vh) translateX(-15px) rotate(-30deg) scale(0.9);
+  }
+  50% {
+    transform: translateY(50vh) translateX(20px) rotate(120deg) scale(1.1);
+  }
+  75% {
+    transform: translateY(75vh) translateX(-8px) rotate(240deg) scale(0.8);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(110vh) translateX(12px) rotate(360deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* Mobile Hero */
+.mobile-hero {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 40px 20px;
+  z-index: 10;
+  position: relative;
+  justify-content: space-between;
+}
+
+.top-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+/* App Title */
+.app-title {
+  font-size: 4rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-style: normal;
+}
+
+.mood-text {
+  color: #000000;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.sync-text {
+  color: #000000;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+
+
+/* Slogan */
+.slogan {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #374151;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+  font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.005em;
+  max-width: 90%;
+  text-align: center;
+}
+
+.highlight-mood {
+  color: #374151;
+  font-weight: 500;
+  font-style: normal;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.brand-name {
+  color: #374151;
+  font-weight: 500;
+  font-style: normal;
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+
+
+/* Animation Container */
+.animation-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.panda-stage {
+  background: transparent;
+  border-radius: 30px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.panda-stage:hover {
+  transform: translateY(-5px);
+}
+
+/* Bottom Section */
+.bottom-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 60px;
+}
+
+/* Sync Button */
+.sync-button {
+  position: relative;
+  background: linear-gradient(135deg, #228B22, #32CD32, #90EE90);
+  border: none;
+  border-radius: 50px;
+  padding: 20px 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  margin-bottom: 30px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(34, 139, 34, 0.4);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.sync-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(34, 139, 34, 0.6);
+  background: linear-gradient(135deg, #32CD32, #90EE90, #ADFF2F);
+}
+
+.button-text { 
+  position: relative;
+  z-index: 2;
+}
+
+.button-glow-effect {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s;
+  z-index: 1;
+}
+
+.sync-button:hover .button-glow-effect { left: 100%; }
+
+
+
+
+
+/* Responsive Design */
+@media (max-width: 375px) {
+  .mobile-hero { padding: 30px 15px; }
+  .app-title { 
+    font-size: 2.8rem; 
+    margin-bottom: 20px;
+  }
+  .slogan { 
+    font-size: 1.1rem; 
+    margin-bottom: 20px;
+    max-width: 95%;
+  }
+  .sync-button { padding: 18px 40px; font-size: 1.1rem; }
+  .panda-stage { padding: 15px; }
+  .animation-container { margin: 15px 0; }
+  
+  /* Smaller leaves on mobile */
+  .leaf { font-size: 1.2rem; }
+}
+
+@media (max-height: 700px) {
+  .mobile-hero { padding: 20px; }
+  .app-title { 
+    font-size: 3.5rem; 
+    margin-bottom: 20px;
+  }
+  .slogan { 
+    font-size: 1.2rem; 
+    margin-bottom: 20px;
+  }
+  .bottom-section { padding-bottom: 40px; }
+  .animation-container { margin: 10px 0; }
+  .panda-stage { padding: 15px; }
+  
+  /* Faster falling animation on shorter screens */
+  .leaf { animation-duration: 6s !important; }
+}
+
+@media (max-height: 600px) {
+  .app-title { 
+    font-size: 3.2rem; 
+    margin-bottom: 18px;
+  }
+  .slogan { 
+    font-size: 1rem; 
+    margin-bottom: 18px;
+  }
+}
+
+@media (max-height: 600px) {
+  .panda-stage div {
+    width: 220px !important;
+    height: 160px !important;
+  }
+  
+  /* Even faster on very short screens */
+  .leaf { animation-duration: 5s !important; }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    animation-duration: 15s;
+    opacity: 0.3;
+  }
+  
+  .falling-leaves::before {
+    animation: none;
+  }
+}
